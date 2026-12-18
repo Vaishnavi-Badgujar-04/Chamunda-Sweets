@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — Chamunda Sweets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div class="top-banner">
+    <span>Festive Special: <strong>Free Delivery</strong> on orders above ₹999 &nbsp;|&nbsp; Pure Desi Ghee Mithai</span>
+    &nbsp;&bull;&nbsp;
+    <a href="admin.html" style="text-decoration: underline; color: #ffffff;">Admin Portal</a>
+  </div>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-emblem">CS</div>
+        <div class="brand-text">
+          <span class="brand-name">Chamunda Sweets</span>
+          <span class="brand-tagline">A Little Sweetness, A Lot of Happiness!</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="shop.html" class="nav-link">Shop</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li><a href="cart.html" class="nav-link">Cart</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-nav-btn" aria-label="View Shopping Cart">
+          <span>&#128722; Cart</span>
+          <span class="cart-badge">0</span>
+        </a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          &#9776;
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <span class="section-eyebrow">Fresh Delivery</span>
+        <h1>Checkout</h1>
+        <p>Enter your delivery details below to confirm your order with Pay on Delivery.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" id="checkoutContainer"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom: 1rem;">
+            <div class="brand-emblem">CS</div>
+            <div class="brand-text">
+              <span class="brand-name" style="color: #ffffff;">Chamunda Sweets</span>
+              <span class="brand-tagline" style="color: var(--gold-light);">A Little Sweetness, A Lot of Happiness!</span>
+            </div>
+          </div>
+          <p style="font-size: 0.9rem; line-height: 1.7;">
+            Handcrafted traditional Indian sweets prepared fresh every morning with pure desi ghee, saffron, and love.
+          </p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop Sweets</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="cart.html">Shopping Cart</a></li>
+            <li><a href="admin.html">Admin Dashboard</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="shop.html?category=Laddu">Laddu</a></li>
+            <li><a href="shop.html?category=Pedha">Pedha</a></li>
+            <li><a href="shop.html?category=Barfi">Barfi</a></li>
+            <li><a href="shop.html?category=Traditional%20Sweets">Traditional Sweets</a></li>
+            <li><a href="shop.html?category=Special%20Sweets">Special Sweets</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Contact Info</h3>
+          <ul class="footer-links" style="font-size: 0.9rem;">
+            <li>Chamunda Sweets, Malkapur Road, Bodwad-425310, Dist: Jalgaon, Maharashtra.</li>
+            <li>Phone: 8055584501</li>
+            <li>Email: chamundasweets@gmail.com</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Chamunda Sweets. All rights reserved.</span>
+        <span>Crafted with Pure Desi Ghee &amp; Tradition</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const container = document.getElementById("checkoutContainer");
+      const summary = window.getCartSummary();
+
+      if (summary.items.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">&#127854;</div>
+            <h2 style="font-family: var(--font-heading); color: var(--text-dark); margin-bottom: 0.5rem;">No items to check out</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Your shopping cart is currently empty. Please add sweets before placing an order.</p>
+            <a href="shop.html" class="btn btn-primary btn-lg">Browse Sweets</a>
+          </div>
+        `;
+        return;
+      }
+
+      const orderItemsHTML = summary.items
+        .map(
+          (item) => `
+          <div class="summary-row" style="align-items: center; padding-bottom: 0.65rem; border-bottom: 1px dashed var(--border-soft);">
+            <div>
+              <strong style="color: var(--text-dark); display: block;">${window.escapeHTML(item.name)}</strong>
+              <span style="font-size: 0.82rem; color: var(--text-muted);">Qty: ${item.quantity} &times; ${window.formatPrice(item.price)}</span>
+            </div>
+            <strong>${window.formatPrice(item.lineTotal)}</strong>
+          </div>
+        `
+        )
+        .join("");
+
+      container.innerHTML = `
+        <div class="checkout-layout">
+          <form class="card-panel" id="checkoutForm" novalidate>
+            <h2 style="font-family: var(--font-heading); font-size: 1.45rem; color: var(--text-dark); margin-bottom: 1.25rem;">
+              Customer &amp; Delivery Details
+            </h2>
+
+            <div class="form-group">
+              <label for="customerName" class="form-label">Full Name *</label>
+              <input type="text" id="customerName" class="form-control" placeholder="Enter your full name" required>
+              <div class="error-text">Please enter your full name (at least 2 characters).</div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="customerMobile" class="form-label">Mobile Number *</label>
+                <input type="tel" id="customerMobile" class="form-control" placeholder="10-digit mobile number" maxlength="10" required>
+                <div class="error-text">Please enter a valid 10-digit mobile number.</div>
+              </div>
+
+              <div class="form-group">
+                <label for="customerEmail" class="form-label">Email Address *</label>
+                <input type="email" id="customerEmail" class="form-control" placeholder="you@example.com" required>
+                <div class="error-text">Please enter a valid email address.</div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="deliveryAddress" class="form-label">Full Delivery Address *</label>
+              <textarea id="deliveryAddress" class="form-control" rows="3" placeholder="House/Flat No., Street, Landmark, City, PIN Code" required></textarea>
+              <div class="error-text">Please enter your complete delivery address (at least 10 characters).</div>
+            </div>
+
+            <div class="form-group">
+              <label for="orderNotes" class="form-label">Gift Message / Delivery Instructions (Optional)</label>
+              <input type="text" id="orderNotes" class="form-control" placeholder="e.g. Ring the bell, pack as a gift box">
+            </div>
+
+            <div style="background: var(--bg-cream-soft); border: 1px solid var(--border-soft); border-radius: var(--radius-sm); padding: 1rem; margin-bottom: 1.25rem;">
+              <strong style="color: var(--text-dark); display: block; margin-bottom: 0.2rem;">Payment Method: Pay on Delivery</strong>
+              <span style="font-size: 0.86rem; color: var(--text-muted);">
+                No online payment is charged on this website. Pay via Cash or UPI at your doorstep upon delivery.
+              </span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+              Place Order (${window.formatPrice(summary.total)})
+            </button>
+          </form>
+
+          <aside class="card-panel">
+            <h2 style="font-family: var(--font-heading); font-size: 1.35rem; color: var(--text-dark); margin-bottom: 1.1rem;">
+              Order Summary
+            </h2>
+            ${orderItemsHTML}
+            <div class="summary-row" style="margin-top: 1rem;">
+              <span>Subtotal</span>
+              <strong>${window.formatPrice(summary.subtotal)}</strong>
+            </div>
+            <div class="summary-row">
+              <span>Delivery Fee</span>
+              <strong>${summary.deliveryFee === 0 ? '<span style="color: var(--accent-success);">FREE</span>' : window.formatPrice(summary.deliveryFee)}</strong>
+            </div>
+            <div class="summary-row summary-total">
+              <span>Payable on Delivery</span>
+              <span>${window.formatPrice(summary.total)}</span>
+            </div>
+            <a href="cart.html" class="btn btn-secondary btn-sm" style="width: 100%; margin-top: 1rem;">Edit Cart</a>
+          </aside>
+        </div>
+      `;
+
+      const form = document.getElementById("checkoutForm");
+      const nameInput = document.getElementById("customerName");
+      const mobileInput = document.getElementById("customerMobile");
+      const emailInput = document.getElementById("customerEmail");
+      const addressInput = document.getElementById("deliveryAddress");
+      const notesInput = document.getElementById("orderNotes");
+
+      function validateField(input, condition) {
+        if (condition) {
+          input.classList.remove("error");
+          return true;
+        } else {
+          input.classList.add("error");
+          return false;
+        }
+      }
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const isNameValid = validateField(nameInput, nameInput.value.trim().length >= 2);
+        const isMobileValid = validateField(mobileInput, /^[6-9]\d{9}$/.test(mobileInput.value.trim()));
+        const isEmailValid = validateField(emailInput, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim()));
+        const isAddressValid = validateField(addressInput, addressInput.value.trim().length >= 10);
+
+        if (!isNameValid || !isMobileValid || !isEmailValid || !isAddressValid) {
+          window.showToast("Please fix the highlighted form errors.");
+          return;
+        }
+
+        const latestSummary = window.getCartSummary();
+        const orders = window.getOrders();
+        const newOrderId = "CS-" + (1043 + orders.length);
+
+        const newOrder = {
+          orderId: newOrderId,
+          customerName: nameInput.value.trim(),
+          mobile: mobileInput.value.trim(),
+          email: emailInput.value.trim(),
+          address: addressInput.value.trim(),
+          notes: notesInput.value.trim(),
+          items: latestSummary.items.map((item) => ({
+            id: item.id,
+            name: item.name,
+            price: item.price,
+            quantity: item.quantity,
+          })),
+          subtotal: latestSummary.subtotal,
+          deliveryFee: latestSummary.deliveryFee,
+          total: latestSummary.total,
+          status: "Pending",
+          paymentMode: "Pay on Delivery",
+          createdAt: new Date().toLocaleString("en-IN", {
+            dateStyle: "medium",
+            timeStyle: "short",
+          }),
+        };
+
+        orders.unshift(newOrder);
+        window.saveOrders(orders);
+        window.clearCart();
+
+        container.innerHTML = `
+          <div class="card-panel" style="max-width: 680px; margin: 0 auto; text-align: center; padding: 2.75rem 2rem;">
+            <div style="width: 72px; height: 72px; border-radius: 50%; background: #e4f6ec; color: var(--accent-success); display: grid; place-items: center; font-size: 2.2rem; margin: 0 auto 1.25rem;">
+              &#10003;
+            </div>
+            <span class="section-eyebrow">Order Confirmed</span>
+            <h2 style="font-family: var(--font-heading); font-size: 2rem; color: var(--text-dark); margin-bottom: 0.6rem;">
+              Thank You, ${window.escapeHTML(newOrder.customerName)}!
+            </h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+              Your order <strong>${window.escapeHTML(newOrder.orderId)}</strong> has been received and sent to our kitchen. Please keep <strong>${window.formatPrice(newOrder.total)}</strong> ready for Pay on Delivery.
+            </p>
+
+            <div style="background: var(--bg-cream-soft); border: 1px solid var(--border-soft); border-radius: var(--radius-md); padding: 1.25rem; text-align: left; margin-bottom: 1.75rem;">
+              <p><strong>Order ID:</strong> ${window.escapeHTML(newOrder.orderId)}</p>
+              <p><strong>Mobile:</strong> ${window.escapeHTML(newOrder.mobile)}</p>
+              <p><strong>Delivery Address:</strong> ${window.escapeHTML(newOrder.address)}</p>
+              <p><strong>Status:</strong> <span class="status-badge status-Pending">Pending</span></p>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem;">
+              <a href="shop.html" class="btn btn-primary">Order More Sweets</a>
+              <a href="index.html" class="btn btn-secondary">Back to Home</a>
+            </div>
+          </div>
+        `;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+  </script>
+</body>
+</html>

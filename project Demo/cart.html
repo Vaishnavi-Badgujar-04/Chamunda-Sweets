@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart — Chamunda Sweets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div class="top-banner">
+    <span>Festive Special: <strong>Free Delivery</strong> on orders above ₹999 &nbsp;|&nbsp; Pure Desi Ghee Mithai</span>
+    &nbsp;&bull;&nbsp;
+    <a href="admin.html" style="text-decoration: underline; color: #ffffff;">Admin Portal</a>
+  </div>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-emblem">CS</div>
+        <div class="brand-text">
+          <span class="brand-name">Chamunda Sweets</span>
+          <span class="brand-tagline">A Little Sweetness, A Lot of Happiness!</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="shop.html" class="nav-link">Shop</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li><a href="cart.html" class="nav-link active">Cart</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-nav-btn active" aria-label="View Shopping Cart">
+          <span>&#128722; Cart</span>
+          <span class="cart-badge">0</span>
+        </a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          &#9776;
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <span class="section-eyebrow">Your Sweet Box</span>
+        <h1>Shopping Cart</h1>
+        <p>Review your selected sweets, adjust quantities, and proceed to place your order.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" id="cartPageContent"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom: 1rem;">
+            <div class="brand-emblem">CS</div>
+            <div class="brand-text">
+              <span class="brand-name" style="color: #ffffff;">Chamunda Sweets</span>
+              <span class="brand-tagline" style="color: var(--gold-light);">A Little Sweetness, A Lot of Happiness!</span>
+            </div>
+          </div>
+          <p style="font-size: 0.9rem; line-height: 1.7;">
+            Handcrafted traditional Indian sweets prepared fresh every morning with pure desi ghee, saffron, and love.
+          </p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop Sweets</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="cart.html">Shopping Cart</a></li>
+            <li><a href="admin.html">Admin Dashboard</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="shop.html?category=Laddu">Laddu</a></li>
+            <li><a href="shop.html?category=Pedha">Pedha</a></li>
+            <li><a href="shop.html?category=Barfi">Barfi</a></li>
+            <li><a href="shop.html?category=Traditional%20Sweets">Traditional Sweets</a></li>
+            <li><a href="shop.html?category=Special%20Sweets">Special Sweets</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Contact Info</h3>
+          <ul class="footer-links" style="font-size: 0.9rem;">
+            <li>Chamunda Sweets, Malkapur Road, Bodwad-425310, Dist: Jalgaon, Maharashtra.</li>
+            <li>Phone: 8055584501</li>
+            <li>Email: chamundasweets@gmail.com</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Chamunda Sweets. All rights reserved.</span>
+        <span>Crafted with Pure Desi Ghee &amp; Tradition</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    function renderCartPage() {
+      const container = document.getElementById("cartPageContent");
+      const summary = window.getCartSummary();
+
+      if (summary.items.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">&#128722;</div>
+            <h2 style="font-family: var(--font-heading); color: var(--text-dark); margin-bottom: 0.5rem;">Your cart is empty</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Add some delicious laddus, pedhas, or barfis to brighten your day!</p>
+            <a href="shop.html" class="btn btn-primary btn-lg">Continue Shopping</a>
+          </div>
+        `;
+        return;
+      }
+
+      const itemsHTML = summary.items
+        .map(
+          (item) => `
+          <div class="cart-item">
+            <img src="${window.escapeHTML(item.image)}" alt="${window.escapeHTML(item.name)}" class="cart-item-img" onerror="this.src='assets/images/hero-sweets.jpg'">
+            <div>
+              <a href="product.html?id=${encodeURIComponent(item.id)}" style="font-family: var(--font-heading); font-size: 1.15rem; font-weight: 700; color: var(--text-dark);">
+                ${window.escapeHTML(item.name)}
+              </a>
+              <div style="font-size: 0.85rem; color: var(--text-muted); margin: 0.2rem 0 0.5rem;">
+                ${window.escapeHTML(item.category)} &bull; ${window.escapeHTML(item.weight || "500g")} &bull; ${window.formatPrice(item.price)} each
+              </div>
+              <div class="qty-selector">
+                <button type="button" class="qty-btn" onclick="changeCartQty('${window.escapeHTML(item.id)}', -1)" aria-label="Decrease quantity">&minus;</button>
+                <span class="qty-value">${item.quantity}</span>
+                <button type="button" class="qty-btn" onclick="changeCartQty('${window.escapeHTML(item.id)}', 1)" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+            <div class="cart-item-actions" style="text-align: right;">
+              <div style="font-weight: 700; font-size: 1.15rem; color: var(--text-dark); margin-bottom: 0.5rem;">
+                ${window.formatPrice(item.lineTotal)}
+              </div>
+              <button type="button" class="btn btn-danger btn-sm" onclick="removeCartProduct('${window.escapeHTML(item.id)}')">
+                Remove
+              </button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      const freeDeliveryRemaining = Math.max(0, 999 - summary.subtotal);
+
+      container.innerHTML = `
+        <div class="cart-layout">
+          <div class="card-panel">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border-soft);">
+              <h2 style="font-family: var(--font-heading); font-size: 1.35rem; color: var(--text-dark);">Selected Sweets (${summary.totalCount})</h2>
+              <a href="shop.html" class="btn btn-secondary btn-sm">Continue Shopping</a>
+            </div>
+            ${itemsHTML}
+          </div>
+
+          <aside class="card-panel">
+            <h2 style="font-family: var(--font-heading); font-size: 1.35rem; color: var(--text-dark); margin-bottom: 1.1rem;">Order Summary</h2>
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <strong>${window.formatPrice(summary.subtotal)}</strong>
+            </div>
+            <div class="summary-row">
+              <span>Packaging &amp; Delivery</span>
+              <strong>${summary.deliveryFee === 0 ? '<span style="color: var(--accent-success);">FREE</span>' : window.formatPrice(summary.deliveryFee)}</strong>
+            </div>
+            ${
+              freeDeliveryRemaining > 0
+                ? `<p style="font-size: 0.82rem; color: var(--gold-dark); background: var(--bg-cream-soft); padding: 0.55rem 0.75rem; border-radius: 8px; margin-bottom: 0.75rem;">
+                     Add <strong>${window.formatPrice(freeDeliveryRemaining)}</strong> more for free doorstep delivery!
+                   </p>`
+                : `<p style="font-size: 0.82rem; color: var(--accent-success); background: #e8f7ee; padding: 0.55rem 0.75rem; border-radius: 8px; margin-bottom: 0.75rem;">
+                     &#10003; You unlocked FREE doorstep delivery!
+                   </p>`
+            }
+            <div class="summary-row summary-total">
+              <span>Total</span>
+              <span>${window.formatPrice(summary.total)}</span>
+            </div>
+            <div style="display: grid; gap: 0.75rem; margin-top: 1.25rem;">
+              <a href="checkout.html" class="btn btn-primary btn-lg" style="width: 100%;">Proceed to Checkout &rarr;</a>
+              <a href="shop.html" class="btn btn-secondary" style="width: 100%;">Continue Shopping</a>
+            </div>
+          </aside>
+        </div>
+      `;
+    }
+
+    window.changeCartQty = function (id, delta) {
+      window.updateCartItemQuantity(id, delta);
+      renderCartPage();
+    };
+
+    window.removeCartProduct = function (id) {
+      window.removeFromCart(id);
+      window.showToast("Item removed from cart.");
+      renderCartPage();
+    };
+
+    document.addEventListener("DOMContentLoaded", renderCartPage);
+  </script>
+</body>
+</html>

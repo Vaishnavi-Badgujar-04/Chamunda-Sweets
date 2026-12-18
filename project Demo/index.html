@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chamunda Sweets — A Little Sweetness, A Lot of Happiness!</title>
+  <meta name="description" content="Chamunda Sweets offers freshly handcrafted traditional Indian sweets made with pure desi ghee, Kashmiri saffron, and premium dry fruits.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-banner">
+    <span>Festive Special: <strong>Free Delivery</strong> on orders above ₹999 &nbsp;|&nbsp; Pure Desi Ghee Mithai</span>
+    &nbsp;&bull;&nbsp;
+    <a href="admin.html" style="text-decoration: underline; color: #ffffff;">Admin Portal</a>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-emblem">CS</div>
+        <div class="brand-text">
+          <span class="brand-name">Chamunda Sweets</span>
+          <span class="brand-tagline">A Little Sweetness, A Lot of Happiness!</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="shop.html" class="nav-link">Shop</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li><a href="cart.html" class="nav-link">Cart</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-nav-btn" aria-label="View Shopping Cart">
+          <span>&#128722; Cart</span>
+          <span class="cart-badge">0</span>
+        </a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          &#9776;
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <img src="assets/images/hero-sweets.jpg" alt="Assorted traditional Indian sweets platter at Chamunda Sweets" class="hero-bg">
+      <div class="hero-overlay"></div>
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-badge">&#10024; Handcrafted Fresh Every Morning</div>
+          <h1 class="hero-title">
+            A Little Sweetness,<br>
+            <span>A Lot of Happiness!</span>
+          </h1>
+          <p class="hero-subtitle">
+            Welcome to <strong>Chamunda Sweets</strong> — where age-old halwai recipes meet pure A2 desi ghee, Kashmiri saffron, and handpicked dry fruits to celebrate every moment.
+          </p>
+          <div class="hero-actions">
+            <a href="shop.html" class="btn btn-primary btn-lg">Shop Now &rarr;</a>
+            <a href="about.html" class="btn btn-secondary btn-lg">Our Heritage</a>
+          </div>
+          <div class="hero-highlights">
+            <div class="hero-stat">
+              <strong>100% Pure</strong>
+              <span>Desi Ghee &amp; Fresh Mawa</span>
+            </div>
+            <div class="hero-stat">
+              <strong>25+ Years</strong>
+              <span>Traditional Craftsmanship</span>
+            </div>
+            <div class="hero-stat">
+              <strong>Same-Day</strong>
+              <span>Hygienic Fresh Packing</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Highlights -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Explore Categories</span>
+          <h2 class="section-title">Crafted For Every Celebration</h2>
+          <p class="section-subtitle">Choose from our signature collections of authentic Indian mithai made fresh daily.</p>
+        </div>
+
+        <div class="category-grid">
+          <a href="shop.html?category=Laddu" class="category-card">
+            <div class="category-icon">&#127854;</div>
+            <h3>Laddu</h3>
+            <p>Motichoor &amp; Desi Besan</p>
+          </a>
+          <a href="shop.html?category=Pedha" class="category-card">
+            <div class="category-icon">&#127856;</div>
+            <h3>Pedha</h3>
+            <p>Kesar &amp; Mathura Classics</p>
+          </a>
+          <a href="shop.html?category=Barfi" class="category-card">
+            <div class="category-icon">&#128142;</div>
+            <h3>Barfi</h3>
+            <p>Kaju Katli &amp; Pista Barfi</p>
+          </a>
+          <a href="shop.html?category=Traditional%20Sweets" class="category-card">
+            <div class="category-icon">&#127855;</div>
+            <h3>Traditional Sweets</h3>
+            <p>Gulab Jamun &amp; Rasmalai</p>
+          </a>
+          <a href="shop.html?category=Special%20Sweets" class="category-card">
+            <div class="category-icon">&#127873;</div>
+            <h3>Special Sweets</h3>
+            <p>Jalebi &amp; Festive Gift Boxes</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Sweets Section -->
+    <section class="section section-cream">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Customer Favorites</span>
+          <h2 class="section-title">Popular Sweets</h2>
+          <p class="section-subtitle">Timeless favorites loved by families across generations.</p>
+        </div>
+
+        <div class="products-grid" id="popularProductsGrid"></div>
+
+        <div style="text-align: center; margin-top: 2.5rem;">
+          <a href="shop.html" class="btn btn-secondary">View All Sweets &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Special Offers & Discounts Section -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="offers-banner">
+          <div>
+            <span class="section-eyebrow">Festive Offers &amp; Combos</span>
+            <h2 class="section-title">Share Joy With Royal Mithai Gift Boxes</h2>
+            <p class="section-subtitle" style="margin-bottom: 1.5rem;">
+              Celebrating a festival, wedding, or family milestone? Enjoy complimentary doorstep delivery on orders above ₹999 and custom bulk gift boxes prepared fresh to order.
+            </p>
+            <div class="hero-actions">
+              <a href="shop.html?category=Special%20Sweets" class="btn btn-primary">Explore Gift Boxes</a>
+              <a href="contact.html" class="btn btn-secondary">Inquire for Bulk Orders</a>
+            </div>
+          </div>
+
+          <div class="offer-cards">
+            <div class="offer-mini-card">
+              <div>
+                <strong style="color: var(--text-dark); display: block;">Free Doorstep Delivery</strong>
+                <span style="font-size: 0.85rem; color: var(--text-muted);">Automatically applied on orders ₹999+</span>
+              </div>
+              <span class="offer-code">AUTO FREE</span>
+            </div>
+            <div class="offer-mini-card">
+              <div>
+                <strong style="color: var(--text-dark); display: block;">Festive Gift Packing</strong>
+                <span style="font-size: 0.85rem; color: var(--text-muted);">Complimentary gold ribbon box on 1kg packs</span>
+              </div>
+              <span class="offer-code">1KG ROYAL</span>
+            </div>
+            <div class="offer-mini-card">
+              <div>
+                <strong style="color: var(--text-dark); display: block;">Wedding &amp; Corporate Hampers</strong>
+                <span style="font-size: 0.85rem; color: var(--text-muted);">Custom assortment &amp; priority kitchen slots</span>
+              </div>
+              <span class="offer-code">BULK BOX</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Best-Selling Products Section -->
+    <section class="section section-cream">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Most Ordered</span>
+          <h2 class="section-title">Best-Selling Products</h2>
+          <p class="section-subtitle">Our highest-rated delicacies crafted fresh in small batches every day.</p>
+        </div>
+
+        <div class="products-grid" id="bestSellerProductsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Customer Testimonials Section -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Sweet Words</span>
+          <h2 class="section-title">What Our Customers Say</h2>
+          <p class="section-subtitle">Real stories from families who trust Chamunda Sweets for their happiest occasions.</p>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card">
+            <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="testimonial-quote">
+              "The Classic Kaju Katli and Motichoor Laddu melted in our mouths! You can genuinely taste the pure desi ghee and fresh cardamom. Our Diwali guests couldn't stop praising them."
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar">S</div>
+              <div>
+                <div class="author-name">Sneha Kulkarni</div>
+                <div class="author-city">Jalgaon, Maharashtra</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="testimonial-quote">
+              "Ordered 15 Royal Mithai Boxes for my sister's engagement. Every single box arrived fresh, beautifully packed, and right on schedule. Truly premium quality!"
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar">O</div>
+              <div>
+                <div class="author-name">Omkar Deshmukh</div>
+                <div class="author-city">Bodwad, Maharashtra</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="testimonial-quote">
+              "The Royal Kesar Pedha reminds me of childhood temple visits. Balanced sweetness, rich saffron aroma, and spotless hygienic packaging."
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar">P</div>
+              <div>
+                <div class="author-name">Prachi Patil</div>
+                <div class="author-city">Pune, Maharashtra</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom: 1rem;">
+            <div class="brand-emblem">CS</div>
+            <div class="brand-text">
+              <span class="brand-name" style="color: #ffffff;">Chamunda Sweets</span>
+              <span class="brand-tagline" style="color: var(--gold-light);">A Little Sweetness, A Lot of Happiness!</span>
+            </div>
+          </div>
+          <p style="font-size: 0.9rem; line-height: 1.7;">
+            Handcrafted traditional Indian sweets prepared fresh every morning with pure desi ghee, saffron, and love.
+          </p>
+          <div class="social-links" aria-label="Social Media Links">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">IG</a>
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">FB</a>
+            <a href="https://wa.me/918055584501" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="WhatsApp">WA</a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop Sweets</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="cart.html">Shopping Cart</a></li>
+            <li><a href="admin.html">Admin Dashboard</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="shop.html?category=Laddu">Laddu</a></li>
+            <li><a href="shop.html?category=Pedha">Pedha</a></li>
+            <li><a href="shop.html?category=Barfi">Barfi</a></li>
+            <li><a href="shop.html?category=Traditional%20Sweets">Traditional Sweets</a></li>
+            <li><a href="shop.html?category=Special%20Sweets">Special Sweets</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Contact Info</h3>
+          <ul class="footer-links" style="font-size: 0.9rem;">
+            <li>Chamunda Sweets, Malkapur Road, Bodwad-425310, Dist: Jalgaon, Maharashtra.</li>
+            <li>Phone: 8055584501</li>
+            <li>Email: chamundasweets@gmail.com</li>
+            <li>Open Daily: 8:00 AM – 10:00 PM</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Chamunda Sweets. All rights reserved.</span>
+        <span>Crafted with Pure Desi Ghee &amp; Tradition</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Populate Popular and Best-Selling Sweets on the Home Page
+    document.addEventListener("DOMContentLoaded", () => {
+      const products = window.getProducts();
+
+      const popularGrid = document.getElementById("popularProductsGrid");
+      const popularItems = products.filter((p) => p.isPopular).slice(0, 4);
+      popularGrid.innerHTML = popularItems.map(window.renderProductCard).join("");
+
+      const bestSellerGrid = document.getElementById("bestSellerProductsGrid");
+      const bestSellerItems = products.filter((p) => p.isBestSeller).slice(0, 4);
+      bestSellerGrid.innerHTML = bestSellerItems.map(window.renderProductCard).join("");
+    });
+  </script>
+</body>
+</html>

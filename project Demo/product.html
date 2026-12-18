@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sweet Details — Chamunda Sweets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div class="top-banner">
+    <span>Festive Special: <strong>Free Delivery</strong> on orders above ₹999 &nbsp;|&nbsp; Pure Desi Ghee Mithai</span>
+    &nbsp;&bull;&nbsp;
+    <a href="admin.html" style="text-decoration: underline; color: #ffffff;">Admin Portal</a>
+  </div>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-emblem">CS</div>
+        <div class="brand-text">
+          <span class="brand-name">Chamunda Sweets</span>
+          <span class="brand-tagline">A Little Sweetness, A Lot of Happiness!</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="shop.html" class="nav-link active">Shop</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li><a href="cart.html" class="nav-link">Cart</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-nav-btn" aria-label="View Shopping Cart">
+          <span>&#128722; Cart</span>
+          <span class="cart-badge">0</span>
+        </a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          &#9776;
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <nav class="breadcrumb" id="breadcrumb">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <a href="shop.html">Shop</a>
+          <span>/</span>
+          <span id="breadcrumbProduct">Sweet Details</span>
+        </nav>
+
+        <div id="productDetailContainer"></div>
+      </div>
+    </section>
+
+    <section class="section section-cream">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">You May Also Love</span>
+          <h2 class="section-title">More Handcrafted Sweets</h2>
+        </div>
+        <div class="products-grid" id="relatedProductsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom: 1rem;">
+            <div class="brand-emblem">CS</div>
+            <div class="brand-text">
+              <span class="brand-name" style="color: #ffffff;">Chamunda Sweets</span>
+              <span class="brand-tagline" style="color: var(--gold-light);">A Little Sweetness, A Lot of Happiness!</span>
+            </div>
+          </div>
+          <p style="font-size: 0.9rem; line-height: 1.7;">
+            Handcrafted traditional Indian sweets prepared fresh every morning with pure desi ghee, saffron, and love.
+          </p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop Sweets</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="cart.html">Shopping Cart</a></li>
+            <li><a href="admin.html">Admin Dashboard</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="shop.html?category=Laddu">Laddu</a></li>
+            <li><a href="shop.html?category=Pedha">Pedha</a></li>
+            <li><a href="shop.html?category=Barfi">Barfi</a></li>
+            <li><a href="shop.html?category=Traditional%20Sweets">Traditional Sweets</a></li>
+            <li><a href="shop.html?category=Special%20Sweets">Special Sweets</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Contact Info</h3>
+          <ul class="footer-links" style="font-size: 0.9rem;">
+            <li>Chamunda Sweets, Malkapur Road, Bodwad-425310, Dist: Jalgaon, Maharashtra.</li>
+            <li>Phone: 8055584501</li>
+            <li>Email: chamundasweets@gmail.com</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Chamunda Sweets. All rights reserved.</span>
+        <span>Crafted with Pure Desi Ghee &amp; Tradition</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const productId = params.get("id");
+      const products = window.getProducts();
+      const product = products.find((p) => p.id === productId) || products[0];
+
+      const container = document.getElementById("productDetailContainer");
+      const breadcrumbProduct = document.getElementById("breadcrumbProduct");
+
+      if (!product) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h2>Product not found</h2>
+            <p style="margin: 0.75rem 0 1.25rem; color: var(--text-muted);">Please return to our shop to browse available sweets.</p>
+            <a href="shop.html" class="btn btn-primary">Back to Shop</a>
+          </div>
+        `;
+        return;
+      }
+
+      document.title = `${product.name} — Chamunda Sweets`;
+      breadcrumbProduct.textContent = product.name;
+
+      let selectedQty = 1;
+
+      container.innerHTML = `
+        <div class="product-detail-grid">
+          <div class="product-detail-image">
+            <img src="${window.escapeHTML(product.image)}" alt="${window.escapeHTML(product.name)}" onerror="this.src='assets/images/hero-sweets.jpg'">
+          </div>
+
+          <div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem;">
+              <span class="section-eyebrow" style="margin-bottom: 0;">${window.escapeHTML(product.category)}</span>
+              ${product.isBestSeller ? '<span class="section-eyebrow" style="margin-bottom: 0; background: var(--yellow-warm); color: var(--text-dark);">Best Seller</span>' : ""}
+            </div>
+
+            <h1 style="font-family: var(--font-heading); font-size: clamp(1.85rem, 3vw, 2.45rem); color: var(--text-dark); line-height: 1.2;">
+              ${window.escapeHTML(product.name)}
+            </h1>
+
+            <div class="detail-price">
+              ${window.formatPrice(product.price)}
+              <span style="font-size: 0.92rem; font-weight: 500; color: var(--text-muted);">/ ${window.escapeHTML(product.weight || "500g")} pack</span>
+            </div>
+
+            <p style="font-size: 1rem; color: var(--text-body); line-height: 1.75;">
+              ${window.escapeHTML(product.description)}
+            </p>
+
+            <div class="detail-meta-list">
+              <div class="detail-meta-item">
+                <span>Key Ingredients</span>
+                <strong>${window.escapeHTML(product.ingredients || "Pure Desi Ghee, Sugar, Cardamom, Dry Fruits")}</strong>
+              </div>
+              <div class="detail-meta-item">
+                <span>Shelf Life</span>
+                <strong>${window.escapeHTML(product.shelfLife || "7 Days Fresh")}</strong>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1.5rem;">
+              <div class="qty-selector" aria-label="Quantity selector">
+                <button type="button" class="qty-btn" id="qtyDecrease" aria-label="Decrease quantity">&minus;</button>
+                <span class="qty-value" id="qtyDisplay">1</span>
+                <button type="button" class="qty-btn" id="qtyIncrease" aria-label="Increase quantity">+</button>
+              </div>
+
+              <button type="button" class="btn btn-primary btn-lg" id="addDetailToCartBtn">
+                &#128722; Add to Cart
+              </button>
+
+              <a href="cart.html" class="btn btn-secondary btn-lg">View Cart</a>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const qtyDisplay = document.getElementById("qtyDisplay");
+      document.getElementById("qtyDecrease").addEventListener("click", () => {
+        if (selectedQty > 1) {
+          selectedQty -= 1;
+          qtyDisplay.textContent = selectedQty;
+        }
+      });
+
+      document.getElementById("qtyIncrease").addEventListener("click", () => {
+        if (selectedQty < 25) {
+          selectedQty += 1;
+          qtyDisplay.textContent = selectedQty;
+        }
+      });
+
+      document.getElementById("addDetailToCartBtn").addEventListener("click", () => {
+        window.addToCart(product.id, selectedQty);
+      });
+
+      // Related products (same category first, excluding current item)
+      const related = products
+        .filter((p) => p.id !== product.id)
+        .sort((a, b) => (a.category === product.category ? -1 : 1))
+        .slice(0, 4);
+
+      document.getElementById("relatedProductsGrid").innerHTML = related
+        .map(window.renderProductCard)
+        .join("");
+    });
+  </script>
+</body>
+</html>

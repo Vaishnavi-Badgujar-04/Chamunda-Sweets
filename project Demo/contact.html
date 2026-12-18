@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — Chamunda Sweets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div class="top-banner">
+    <span>Festive Special: <strong>Free Delivery</strong> on orders above ₹999 &nbsp;|&nbsp; Pure Desi Ghee Mithai</span>
+    &nbsp;&bull;&nbsp;
+    <a href="admin.html" style="text-decoration: underline; color: #ffffff;">Admin Portal</a>
+  </div>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-emblem">CS</div>
+        <div class="brand-text">
+          <span class="brand-name">Chamunda Sweets</span>
+          <span class="brand-tagline">A Little Sweetness, A Lot of Happiness!</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="shop.html" class="nav-link">Shop</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
+          <li><a href="contact.html" class="nav-link active">Contact</a></li>
+          <li><a href="cart.html" class="nav-link">Cart</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-nav-btn" aria-label="View Shopping Cart">
+          <span>&#128722; Cart</span>
+          <span class="cart-badge">0</span>
+        </a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          &#9776;
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <span class="section-eyebrow">We Would Love To Hear From You</span>
+        <h1>Contact Chamunda Sweets</h1>
+        <p>Reach out for daily sweet orders, wedding gift boxes, or festive bulk bookings.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="contact-grid" style="align-items: start;">
+          <!-- Contact Info & Map -->
+          <div style="display: grid; gap: 1.5rem;">
+            <div class="card-panel">
+              <h2 style="font-family: var(--font-heading); font-size: 1.45rem; color: var(--text-dark); margin-bottom: 1rem;">
+                Visit Our Flagship Sweet Shop
+              </h2>
+              <div style="display: grid; gap: 1rem; font-size: 0.95rem;">
+                <div>
+                  <strong style="color: var(--gold-dark); display: block;">Store Address</strong>
+                  Chamunda Sweets, Malkapur Road, Bodwad-425310, Dist: Jalgaon, Maharashtra.
+                </div>
+                <div>
+                  <strong style="color: var(--gold-dark); display: block;">Phone &amp; WhatsApp</strong>
+                  8055584501
+                </div>
+                <div>
+                  <strong style="color: var(--gold-dark); display: block;">Email</strong>
+                  chamundasweets@gmail.com
+                </div>
+                <div>
+                  <strong style="color: var(--gold-dark); display: block;">Opening Hours</strong>
+                  Monday – Sunday: 8:00 AM to 10:00 PM
+                </div>
+              </div>
+            </div>
+
+            <!-- Google Maps Location Section -->
+            <div class="map-container">
+              <div style="padding: 1rem 1.25rem; background: var(--bg-cream-deep); border-bottom: 1px solid var(--border-soft); display: flex; justify-content: space-between; align-items: center;">
+                <strong style="color: var(--text-dark);">Store Location Map</strong>
+                <span style="font-size: 0.82rem; color: var(--gold-dark);">Bodwad, Dist: Jalgaon, Maharashtra</span>
+              </div>
+              <iframe
+                title="Chamunda Sweets Location Map - Malkapur Road, Bodwad, Jalgaon, Maharashtra"
+                src="https://www.google.com/maps?q=Malkapur+Road+Bodwad+425310+Jalgaon+Maharashtra&output=embed"
+                width="100%"
+                height="280"
+                style="border: 0; display: block;"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <form class="card-panel" id="contactForm" novalidate>
+            <h2 style="font-family: var(--font-heading); font-size: 1.45rem; color: var(--text-dark); margin-bottom: 1rem;">
+              Send Us a Message
+            </h2>
+
+            <div class="form-group">
+              <label for="contactName" class="form-label">Your Name *</label>
+              <input type="text" id="contactName" class="form-control" placeholder="Enter your name" required>
+              <div class="error-text">Please enter your name.</div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="contactEmail" class="form-label">Email Address *</label>
+                <input type="email" id="contactEmail" class="form-control" placeholder="you@example.com" required>
+                <div class="error-text">Please enter a valid email address.</div>
+              </div>
+
+              <div class="form-group">
+                <label for="contactPhone" class="form-label">Mobile Number *</label>
+                <input type="tel" id="contactPhone" class="form-control" placeholder="10-digit mobile number" maxlength="10" required>
+                <div class="error-text">Please enter a valid 10-digit mobile number.</div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="contactMessage" class="form-label">Message / Inquiry *</label>
+              <textarea id="contactMessage" class="form-control" rows="4" placeholder="Tell us about your order inquiry, custom mithai box, or feedback..." required></textarea>
+              <div class="error-text">Please enter a message (at least 10 characters).</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+              Send Message
+            </button>
+
+            <div id="contactSuccessMsg" style="display: none; margin-top: 1.15rem; padding: 1rem; border-radius: var(--radius-sm); background: #e4f6ec; color: var(--accent-success); font-weight: 500;">
+              &#10003; Thank you for contacting Chamunda Sweets! Our team will reach out to you shortly.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom: 1rem;">
+            <div class="brand-emblem">CS</div>
+            <div class="brand-text">
+              <span class="brand-name" style="color: #ffffff;">Chamunda Sweets</span>
+              <span class="brand-tagline" style="color: var(--gold-light);">A Little Sweetness, A Lot of Happiness!</span>
+            </div>
+          </div>
+          <p style="font-size: 0.9rem; line-height: 1.7;">
+            Handcrafted traditional Indian sweets prepared fresh every morning with pure desi ghee, saffron, and love.
+          </p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop Sweets</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="cart.html">Shopping Cart</a></li>
+            <li><a href="admin.html">Admin Dashboard</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="shop.html?category=Laddu">Laddu</a></li>
+            <li><a href="shop.html?category=Pedha">Pedha</a></li>
+            <li><a href="shop.html?category=Barfi">Barfi</a></li>
+            <li><a href="shop.html?category=Traditional%20Sweets">Traditional Sweets</a></li>
+            <li><a href="shop.html?category=Special%20Sweets">Special Sweets</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Contact Info</h3>
+          <ul class="footer-links" style="font-size: 0.9rem;">
+            <li>Chamunda Sweets, Malkapur Road, Bodwad-425310, Dist: Jalgaon, Maharashtra.</li>
+            <li>Phone: 8055584501</li>
+            <li>Email: chamundasweets@gmail.com</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Chamunda Sweets. All rights reserved.</span>
+        <span>Crafted with Pure Desi Ghee &amp; Tradition</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("contactForm");
+      const nameInput = document.getElementById("contactName");
+      const emailInput = document.getElementById("contactEmail");
+      const phoneInput = document.getElementById("contactPhone");
+      const messageInput = document.getElementById("contactMessage");
+      const successBox = document.getElementById("contactSuccessMsg");
+
+      function checkField(el, valid) {
+        el.classList.toggle("error", !valid);
+        return valid;
+      }
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const okName = checkField(nameInput, nameInput.value.trim().length >= 2);
+        const okEmail = checkField(emailInput, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim()));
+        const okPhone = checkField(phoneInput, /^[6-9]\d{9}$/.test(phoneInput.value.trim()));
+        const okMsg = checkField(messageInput, messageInput.value.trim().length >= 10);
+
+        if (!okName || !okEmail || !okPhone || !okMsg) {
+          window.showToast("Please complete all required fields properly.");
+          return;
+        }
+
+        successBox.style.display = "block";
+        form.reset();
+        window.showToast("Message sent successfully!");
+      });
+    });
+  </script>
+</body>
+</html>
